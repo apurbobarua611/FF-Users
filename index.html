@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>App Store</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#070910;
+    color:#fff;
+}
+
+/* HEADER */
+
+header{
+    height:70px;
+    background:#090c14;
+    border-bottom:1px solid #1b202b;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 5%;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.logo-icon{
+    width:40px;
+    height:40px;
+    border-radius:12px;
+    background:#10251e;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#00e889;
+    font-size:20px;
+}
+
+.header-icons{
+    display:flex;
+    gap:12px;
+}
+
+.icon-btn{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:#111620;
+    border:1px solid #242b38;
+    color:white;
+    cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+    padding:45px 5% 30px;
+}
+
+.hero h1{
+    font-size:32px;
+    margin-bottom:10px;
+}
+
+.hero p{
+    color:#858c9c;
+}
+
+/* SEARCH */
+
+.search-box{
+    padding:10px 5% 25px;
+}
+
+.search{
+    width:100%;
+    max-width:500px;
+    background:#10141d;
+    border:1px solid #252c38;
+    padding:15px 18px;
+    border-radius:12px;
+    color:white;
+    outline:none;
+    font-size:15px;
+}
+
+/* CATEGORY */
+
+.category{
+    padding:0 5% 30px;
+    display:flex;
+    gap:10px;
+    overflow-x:auto;
+}
+
+.category button{
+    background:#10141d;
+    color:#9ba2af;
+    border:1px solid #252c38;
+    padding:10px 20px;
+    border-radius:25px;
+    white-space:nowrap;
+    cursor:pointer;
+}
+
+.category button.active{
+    background:#073d2b;
+    color:#00e889;
+    border-color:#00b96d;
+}
+
+/* SECTION */
+
+.section{
+    padding:0 5% 40px;
+}
+
+.section-title{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.section-title h2{
+    font-size:23px;
+}
+
+.see-more{
+    color:#00e889;
+    font-weight:bold;
+}
+
+/* PRODUCTS */
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+    gap:18px;
+}
+
+.product{
+    background:#0e121b;
+    border:1px solid #202733;
+    border-radius:18px;
+    padding:14px;
+    transition:.25s;
+}
+
+.product:hover{
+    transform:translateY(-4px);
+    border-color:#00a866;
+}
+
+.image-box{
+    height:190px;
+    border-radius:14px;
+    background:#111722;
+    overflow:hidden;
+    position:relative;
+}
+
+.image-box img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.badge{
+    position:absolute;
+    top:10px;
+    right:10px;
+    background:#00d980;
+    color:#001b10;
+    font-size:12px;
+    font-weight:bold;
+    padding:7px 12px;
+    border-radius:20px;
+}
+
+.product-name{
+    margin-top:14px;
+    font-size:17px;
+    font-weight:bold;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.verified{
+    color:#00e889;
+}
+
+.version{
+    color:#00e889;
+    margin-top:7px;
+    font-size:14px;
+    font-weight:bold;
+}
+
+.size{
+    color:#8b92a0;
+    margin-top:7px;
+    font-size:14px;
+}
+
+.price{
+    margin-top:10px;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.buy-btn{
+    width:100%;
+    margin-top:14px;
+    padding:12px;
+    border:0;
+    border-radius:10px;
+    background:#00d980;
+    color:#001b10;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.buy-btn:hover{
+    background:#00f094;
+}
+
+/* FOOTER */
+
+footer{
+    padding:35px 5%;
+    text-align:center;
+    color:#697180;
+    border-top:1px solid #1a202a;
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+    header{
+        padding:0 4%;
+    }
+
+    .hero{
+        padding:35px 4% 25px;
+    }
+
+    .hero h1{
+        font-size:28px;
+    }
+
+    .search-box,
+    .category,
+    .section{
+        padding-left:4%;
+        padding-right:4%;
+    }
+
+    .products{
+        grid-template-columns:repeat(2,1fr);
+        gap:12px;
+    }
+
+    .product{
+        padding:10px;
+    }
+
+    .image-box{
+        height:150px;
+    }
+
+    .product-name{
+        font-size:14px;
+    }
+
+    .version,
+    .size{
+        font-size:12px;
+    }
+
+    .price{
+        font-size:16px;
+    }
+
+    .buy-btn{
+        padding:10px 5px;
+        font-size:13px;
+    }
+}
+</style>
+</head>
+
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            ⚡
+        </div>
+
+        APP STORE
+
+    </div>
+
+    <div class="header-icons">
+
+        <button class="icon-btn">
+            🔍
+        </button>
+
+        <button class="icon-btn">
+            ☀️
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <h1>Explore Apps</h1>
+
+    <p>
+        Discover premium apps and digital products.
+    </p>
+
+</section>
+
+
+<!-- SEARCH -->
+
+<div class="search-box">
+
+    <input
+        type="text"
+        class="search"
+        id="searchInput"
+        placeholder="Search products..."
+        onkeyup="searchProducts()"
+    >
+
+</div>
+
+
+<!-- CATEGORY -->
+
+<div class="category">
+
+    <button
+        class="active"
+        onclick="filterCategory('all',this)"
+    >
+        All
+    </button>
+
+    <button
+        onclick="filterCategory('root',this)"
+    >
+        Root
+    </button>
+
+    <button
+        onclick="filterCategory('nonroot',this)"
+    >
+        Non Root
+    </button>
+
+    <button
+        onclick="filterCategory('pc',this)"
+    >
+        PC
+    </button>
+
+</div>
+
+
+<!-- EDITOR CHOICE -->
+
+<section class="section">
+
+    <div class="section-title">
+
+        <h2>
+            <span style="color:#00e889">|</span>
+            Editor's Choice
+        </h2>
+
+        <span class="see-more">
+            See More →
+        </span>
+
+    </div>
+
+    <div
+        class="products"
+        id="products"
+    ></div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    © 2026 APP STORE
+
+</footer>
+
+
+<script>
+
+/* ==============================
+   PRODUCT DATABASE
+================================ */
+
+const products = [
+
+    {
+        name:"RYMON PRO",
+        version:"V-OB54",
+        size:"10.86 MB",
+        price:"$5.00",
+        category:"root",
+        image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9"
+    },
+
+    {
+        name:"TOXIC TEAM",
+        version:"V-OB54",
+        size:"10.52 MB",
+        price:"$5.00",
+        category:"root",
+        image:"https://images.unsplash.com/photo-1551650975-87deedd944c3"
+    },
+
+    {
+        name:"CLOUD PRO",
+        version:"V-OB54",
+        size:"4.80 MB",
+        price:"$3.00",
+        category:"root",
+        image:"https://images.unsplash.com/photo-1451187580459-43490279c0fa"
+    },
+
+    {
+        name:"GX INTERNAL",
+        version:"V-OB54",
+        size:"16.79 MB",
+        price:"$7.00",
+        category:"root",
+        image:"https://images.unsplash.com/photo-1518770660439-4636190af475"
+    },
+
+    {
+        name:"PREMIUM TOOL",
+        version:"V-1.0",
+        size:"8.20 MB",
+        price:"$4.00",
+        category:"nonroot",
+        image:"https://images.unsplash.com/photo-1517336714739-489689fd1ca8"
+    },
+
+    {
+        name:"PC PREMIUM",
+        version:"V-2.0",
+        size:"25.50 MB",
+        price:"$10.00",
+        category:"pc",
+        image:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853"
+    }
+
+];
+
+
+/* ==============================
+   DISPLAY PRODUCTS
+================================ */
+
+function displayProducts(list){
+
+    const container =
+        document.getElementById("products");
+
+    container.innerHTML = "";
+
+    list.forEach((product,index)=>{
+
+        container.innerHTML += `
+
+        <div class="product">
+
+            <div class="image-box">
+
+                <img
+                    src="${product.image}"
+                    alt="${product.name}"
+                >
+
+                <div class="badge">
+                    ${product.category.toUpperCase()}
+                </div>
+
+            </div>
+
+
+            <div class="product-name">
+
+                ${product.name}
+
+                <span class="verified">
+                    ✓
+                </span>
+
+            </div>
+
+
+            <div class="version">
+
+                ${product.version}
+
+            </div>
+
+
+            <div class="size">
+
+                ${product.size}
+
+            </div>
+
+
+            <div class="price">
+
+                ${product.price}
+
+            </div>
+
+
+            <button
+                class="buy-btn"
+                onclick="buyNow(${index})"
+            >
+
+                BUY NOW
+
+            </button>
+
+        </div>
+
+        `;
+
+    });
+
+}
+
+
+/* ==============================
+   BUY NOW
+================================ */
+
+function buyNow(index){
+
+    const product =
+        products[index];
+
+    /*
+      এখানে তোমার payment page URL বসাবে।
+
+      উদাহরণ:
+
+      payment.html?product=RYMON-PRO
+    */
+
+    const productName =
+        encodeURIComponent(product.name);
+
+    window.location.href =
+        "checkout.html?product=" +
+        productName;
+
+}
+
+
+/* ==============================
+   CATEGORY FILTER
+================================ */
+
+function filterCategory(category,button){
+
+    document
+        .querySelectorAll(".category button")
+        .forEach(btn=>{
+            btn.classList.remove("active");
+        });
+
+    button.classList.add("active");
+
+    if(category === "all"){
+
+        displayProducts(products);
+
+    }else{
+
+        const filtered =
+            products.filter(
+                product =>
+                product.category === category
+            );
+
+        displayProducts(filtered);
+
+    }
+
+}
+
+
+/* ==============================
+   SEARCH
+================================ */
+
+function searchProducts(){
+
+    const search =
+        document
+        .getElementById("searchInput")
+        .value
+        .toLowerCase();
+
+    const filtered =
+        products.filter(product =>
+            product.name
+            .toLowerCase()
+            .includes(search)
+        );
+
+    displayProducts(filtered);
+
+}
+
+
+/* START */
+
+displayProducts(products);
+
+</script>
+
+</body>
+</html>
